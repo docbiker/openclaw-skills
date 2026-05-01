@@ -1,6 +1,6 @@
 ---
 name: security-web-data-review
-version: 1.0
+version: 1.0.0
 lastUpdated: 2026-05-01
 description: "Revisa e endurece três controles de segurança de aplicações e dados: Row Level Security (RLS) em Supabase/Postgres, CORS por allowlist de domínios próprios, e security headers HTTP. Use quando o usuário pedir auditoria/revisão/aplicação de RLS, CORS, headers, hardening web, ou validação de exposição HTTP/browser. Sempre opera primeiro em modo read-only e só aplica mudanças após diff/plano explícito."
 ---
