@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ENDPOINTS=${ENDPOINTS:-"http://127.0.0.1:8080/health http://127.0.0.1:18789/"}
-ALLOWED_ORIGIN=${ALLOWED_ORIGIN:-"https://sabadonaestrada.com"}
+ALLOWED_ORIGIN=${ALLOWED_ORIGIN:-"https://example.com"}
 BLOCKED_ORIGIN=${BLOCKED_ORIGIN:-"https://evil.example"}
 
 for url in $ENDPOINTS; do

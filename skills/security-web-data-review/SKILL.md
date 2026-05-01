@@ -40,9 +40,26 @@ NÃO usar para:
 
 Diagnóstico antes de alteração. Para RLS, **nunca ligar RLS em massa sem policies**: isso pode derrubar a aplicação. Para CORS/headers, validar endpoint real e não quebrar webhooks server-to-server sem `Origin`.
 
-## Domínios próprios conhecidos
+## Configuração obrigatória: domínios do usuário
 
-Use como allowlist inicial; confirme antes de aplicar se houver ambiente novo:
+Esta skill pode incluir exemplos de domínios do mantenedor, mas **eles são exemplos**. Ao instalar ou publicar sua própria versão, substitua por seus domínios reais.
+
+Template recomendado:
+
+```text
+OWNED_ORIGINS="https://example.com https://www.example.com https://app.example.com"
+LOCAL_ORIGINS="http://127.0.0.1:18789 http://localhost:18789"
+```
+
+Regras:
+
+- Nunca copie a allowlist do mantenedor sem revisar.
+- Inclua apenas domínios que você controla.
+- Não use `*` em produção.
+- Loopback só vale para dashboards locais/dev.
+- Webhooks server-to-server normalmente chegam sem `Origin`; CORS não deve bloquear esse caso.
+
+Exemplo do mantenedor, para referência apenas:
 
 - `https://sabadonaestrada.com`
 - `https://www.sabadonaestrada.com`
@@ -52,7 +69,6 @@ Use como allowlist inicial; confirme antes de aplicar se houver ambiente novo:
 - `https://www.anestex.com.br`
 - `https://cemad.com.br`
 - `https://www.cemad.com.br`
-- Loopback apenas para dashboard/local: `http://127.0.0.1:*`, `http://localhost:*`
 
 ## Workflow estruturado
 
@@ -163,4 +179,4 @@ Output esperado:
 
 ## Script auxiliar
 
-Use `scripts/audit-web-security.sh` para checagem read-only de CORS e headers. Ele não imprime secrets e não altera estado.
+Use `scripts/audit-web-security.sh` para checagem read-only de CORS e headers. Ele não imprime secrets e não altera estado. Configure `ALLOWED_ORIGIN`, `BLOCKED_ORIGIN` e `ENDPOINTS` via environment para usar seus próprios domínios.
